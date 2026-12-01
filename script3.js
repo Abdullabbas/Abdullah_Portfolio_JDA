@@ -76,10 +76,30 @@ if (themeToggle) {
 }
 
 /* =========================
+   THROTTLED SCROLL HELPER
+   (one run per animation frame, passive listener)
+========================= */
+function onScrollRaf(fn) {
+  let queued = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        fn();
+      });
+    },
+    { passive: true },
+  );
+}
+
+/* =========================
    ACTIVE NAV LINK
 ========================= */
 
-window.addEventListener("scroll", () => {
+onScrollRaf(() => {
   let current = "";
 
   sections.forEach((section) => {
@@ -108,7 +128,7 @@ window.addEventListener("scroll", () => {
    BACK TO TOP
 ========================= */
 
-window.addEventListener("scroll", () => {
+onScrollRaf(() => {
   if (window.scrollY > 500) {
     backToTop.classList.add("show");
   } else {
@@ -951,6 +971,8 @@ initHScroll(".projects-grid", "Projects");
 // swipe rows that only exist on mobile (controls hidden on desktop via CSS)
 initHScroll(".about-cards", "About highlights", true);
 initHScroll(".services-grid", "Services", true);
+initHScroll(".skills-grid", "Skills", true);
+initHScroll(".skill-groups", "Skills", true);
 
 /* =========================
    HERO PROJECT SHOWCASE
@@ -1210,4 +1232,55 @@ initHScroll(".services-grid", "Services", true);
 
   draw(0);
   arm();
+})();
+
+/* =========================
+   TAGLINE REVEAL
+   Words light up one by one as the section scrolls into view.
+========================= */
+(function () {
+  const section = document.getElementById("tagline");
+  const el = section && section.querySelector(".tagline-text");
+  if (!el) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let words = [];
+
+  function build() {
+    const lg = window.currentLang === "ar" ? "ar" : "en";
+    const text = (lg === "ar" ? el.dataset.tAr : el.dataset.tEn) || "";
+    el.textContent = "";
+    words = text
+      .split(" ")
+      .filter(Boolean)
+      .map((w, i, arr) => {
+        const s = document.createElement("span");
+        s.className = "tw";
+        s.textContent = w;
+        el.appendChild(s);
+        if (i < arr.length - 1) el.appendChild(document.createTextNode(" "));
+        return s;
+      });
+    update();
+  }
+
+  function update() {
+    if (reduce) {
+      words.forEach((w) => w.classList.add("on"));
+      return;
+    }
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // 0 when the text reaches 85% of the viewport height, 1 when its bottom reaches 55%
+    const p = Math.min(
+      Math.max((vh * 0.85 - r.top) / (r.height + vh * 0.3), 0),
+      1,
+    );
+    const n = Math.round(p * words.length);
+    words.forEach((w, i) => w.classList.toggle("on", i < n));
+  }
+
+  onScrollRaf(update);
+  window.addEventListener("resize", update);
+  document.addEventListener("languagechange", build);
+  build();
 })();

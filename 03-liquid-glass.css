@@ -1340,3 +1340,891 @@ p, li {
     white-space: nowrap;
   }
 }
+
+/* ============================================================
+   TRAININGS — less text, more motion and depth
+   ============================================================ */
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.experience-timeline {
+  counter-reset: exp;
+}
+.experience-item {
+  counter-increment: exp;
+}
+.experience-content {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  /* two soft color blobs that drift slowly behind the text */
+  background-image:
+    radial-gradient(circle at 20% 25%, var(--amber-soft), transparent 45%),
+    radial-gradient(circle at 85% 80%, var(--teal-soft), transparent 45%);
+  background-size: 160% 160%;
+  animation: exp-drift 14s ease-in-out infinite alternate;
+}
+@keyframes exp-drift {
+  to { background-position: 100% 100%; }
+}
+/* spinning gradient border */
+.experience-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--a), transparent 0 62%, var(--amber), var(--teal), transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: exp-spin 7s linear infinite;
+  opacity: 0.55;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+  z-index: -1;
+}
+.experience-item:hover .experience-content::before {
+  opacity: 1;
+  animation-duration: 3s;
+}
+@keyframes exp-spin {
+  to { --a: 360deg; }
+}
+/* big faint number */
+.experience-content::after {
+  content: counter(exp, decimal-leading-zero);
+  position: absolute;
+  inset-inline-end: 18px;
+  bottom: 62px;
+  font-size: 6.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.4s var(--ease), transform 0.5s var(--ease-spring);
+}
+.experience-item:hover .experience-content::after {
+  opacity: 0.1;
+  transform: translateY(-8px) scale(1.06);
+}
+/* type label with a pulsing dot */
+.experience-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.experience-type::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 0 var(--teal);
+  animation: exp-pulse 2.4s ease-out infinite;
+}
+@keyframes exp-pulse {
+  70%, 100% { box-shadow: 0 0 0 9px transparent; }
+}
+/* date as a glass pill */
+.experience-date {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+/* bullets: glowing markers that slide on hover, staggered */
+.experience-list {
+  margin: auto 0;
+}
+.experience-list li {
+  transition: transform 0.45s var(--ease-spring);
+}
+.experience-item:hover .experience-list li {
+  transform: translateX(8px);
+}
+html[dir="rtl"] .experience-item:hover .experience-list li {
+  transform: translateX(-8px);
+}
+.experience-list li:nth-child(2) { transition-delay: 0.06s; }
+.experience-list li:nth-child(3) { transition-delay: 0.12s; }
+.experience-list li::marker,
+.experience-list li::before {
+  color: var(--teal);
+  text-shadow: 0 0 10px var(--teal);
+}
+.experience-tools {
+  margin-top: 0;
+}
+/* tags pop with a shimmer */
+.experience-tools > span {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-spring), border-color 0.25s var(--ease);
+}
+.experience-tools > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.experience-item:hover .experience-tools > span::after {
+  transition: transform 0.9s var(--ease);
+  transform: translateX(120%);
+}
+.experience-tools > span:hover {
+  transform: translateY(-3px) scale(1.06);
+  border-color: var(--amber);
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-content,
+  .experience-content::before,
+  .experience-type::before {
+    animation: none;
+  }
+  .experience-list li,
+  .experience-item:hover .experience-list li {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   MOTION + DESIGN PACK (CSS only)
+   Everything below is wrapped so it switches off for visitors who
+   prefer reduced motion. Pieces that use scroll timelines only run
+   in browsers that support them; others simply skip them.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 1. living aurora behind the page ------------------------- */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(38vw 38vw at 20% 25%, rgba(94, 240, 208, 0.16), transparent 70%),
+      radial-gradient(34vw 34vw at 80% 20%, rgba(138, 61, 255, 0.2), transparent 70%),
+      radial-gradient(40vw 40vw at 60% 85%, rgba(59, 91, 255, 0.18), transparent 70%);
+    filter: blur(30px);
+    animation: aurora-drift 26s ease-in-out infinite alternate;
+  }
+  @keyframes aurora-drift {
+    0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    50%  { transform: translate3d(4%, -3%, 0) scale(1.08) rotate(6deg); }
+    100% { transform: translate3d(-4%, 3%, 0) scale(1.02) rotate(-5deg); }
+  }
+
+  /* 2. section headings: pulsing dot + flowing gradient word -- */
+  .section-label::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-inline-end: 10px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 0 var(--teal-soft);
+    animation: dot-pulse 2.2s ease-out infinite;
+  }
+  @keyframes dot-pulse {
+    0%   { box-shadow: 0 0 0 0 var(--teal-soft); }
+    80%, 100% { box-shadow: 0 0 0 12px transparent; }
+  }
+  .section-heading h2 > span:last-child {
+    background: linear-gradient(90deg, var(--amber), var(--teal), #b48cff, var(--amber));
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: text-flow 7s linear infinite;
+  }
+  @keyframes text-flow {
+    to { background-position: 250% center; }
+  }
+
+  /* 3. buttons: moving light across the main button ---------- */
+  .btn-primary {
+    background-image:
+      linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%),
+      linear-gradient(135deg, var(--amber), var(--teal));
+    background-size: 250% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    background-position: 160% 0, 0 0;
+    animation: btn-shine 4s ease-in-out infinite;
+  }
+  @keyframes btn-shine {
+    0%, 55% { background-position: 160% 0, 0 0; }
+    100%    { background-position: -60% 0, 0 0; }
+  }
+  .btn-outline:hover {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 4px var(--amber-soft);
+  }
+
+  /* 4. icons float gently (uses `translate`, so hover scale still works) */
+  .skill-icon,
+  .skill-group-icon,
+  .about-card > i,
+  .service-card > i {
+    animation: icon-float 5s ease-in-out infinite;
+  }
+  .skill-item:nth-child(2) .skill-icon { animation-delay: -1.2s; }
+  .skill-item:nth-child(3) .skill-icon { animation-delay: -2.4s; }
+  .skill-item:nth-child(4) .skill-icon { animation-delay: -3.6s; }
+  .skill-group:nth-child(2) .skill-group-icon { animation-delay: -1.6s; }
+  .skill-group:nth-child(3) .skill-group-icon { animation-delay: -3.2s; }
+  .about-card:nth-child(even) > i,
+  .service-card:nth-child(even) > i { animation-delay: -2.5s; }
+  @keyframes icon-float {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -5px; }
+  }
+
+  /* 5. timeline marker: soft radar ping ---------------------- */
+  .experience-marker span {
+    animation: marker-ping 2.6s ease-out infinite;
+  }
+  @keyframes marker-ping {
+    0%   { box-shadow: 0 0 0 0 var(--amber-soft); }
+    80%, 100% { box-shadow: 0 0 0 14px transparent; }
+  }
+
+  /* 6. tags and chips react to the pointer ------------------- */
+  .experience-tools span,
+  .project-tags span {
+    transition:
+      transform 0.3s var(--ease-spring),
+      border-color 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+  .experience-tools span:hover,
+  .project-tags span:hover {
+    transform: translateY(-3px);
+    border-color: var(--teal);
+    box-shadow: 0 8px 18px -10px var(--teal);
+  }
+
+  /* 7. contact card breathes --------------------------------- */
+  .contact-box {
+    animation: box-breathe 5s ease-in-out infinite;
+  }
+  @keyframes box-breathe {
+    0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 20px 50px -28px var(--amber); }
+    50%      { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 28px 70px -22px var(--teal); }
+  }
+
+  /* 8. glass cards: light sweep across on hover -------------- */
+  .project-card,
+  .certificate-card,
+  .about-card,
+  .service-card,
+  .skill-item {
+    background-image: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.09) 50%, transparent 65%);
+    background-size: 260% 100%;
+    background-repeat: no-repeat;
+    background-position: 170% 0;
+    transition:
+      background-position 0.9s var(--ease),
+      transform 0.4s var(--ease-spring),
+      border-color 0.3s var(--ease),
+      box-shadow 0.35s var(--ease);
+  }
+  .project-card:hover,
+  .certificate-card:hover,
+  .about-card:hover,
+  .service-card:hover,
+  .skill-item:hover {
+    background-position: -70% 0;
+  }
+
+  /* 9. scroll progress bar + scroll-driven entrances (supported browsers only) */
+  @supports (animation-timeline: scroll()) {
+    html::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      z-index: 10001;
+      background: linear-gradient(90deg, var(--amber), var(--teal), #b48cff);
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root block);
+      pointer-events: none;
+    }
+    html[dir="rtl"]::before {
+      transform-origin: right;
+    }
+    @keyframes scroll-progress {
+      to { transform: scaleX(1); }
+    }
+  }
+  @supports (animation-timeline: view()) {
+    /* only items that sit in normal grids (not the swipe rows) */
+    .skill-group,
+    .education-card,
+    .contact-box,
+    .tagline-text {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .contact-box {
+      /* keep the breathing glow too */
+      animation: rise-in linear both, box-breathe 5s ease-in-out infinite;
+      animation-timeline: view(), auto;
+      animation-range: entry 0% entry 55%, normal;
+    }
+    @keyframes rise-in {
+      from { opacity: 0; translate: 0 36px; scale: 0.96; }
+      to   { opacity: 1; translate: 0 0; scale: 1; }
+    }
+  }
+}
+
+/* ============================================================
+   FIX: training card date pill was stretching into a big circle
+   (the header row has a minimum height, so the pill grew with it)
+   ============================================================ */
+.experience-top {
+  align-items: flex-start;
+}
+.experience-date {
+  align-self: flex-start;
+  height: fit-content;
+}
+
+/* ============================================================
+   SKILLS (phones): swipe row like the other sections
+   ============================================================ */
+@media (max-width: 640px) {
+  .skill-groups {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-inline: -24px;
+    padding: 12px 24px 24px;
+    scroll-padding-inline: 24px;
+  }
+  .skill-groups::-webkit-scrollbar {
+    display: none;
+  }
+  .skill-group {
+    flex: 0 0 84%;
+    min-width: 260px;
+    scroll-snap-align: start;
+    /* scroll-timeline entrances don't work inside a swipe row */
+    animation: none;
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+  .skill-group .skill-list {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(54px, 1fr);
+  }
+}
+@media (max-width: 380px) {
+  .skill-groups {
+    margin-inline: -14px;
+    padding-inline: 14px;
+    scroll-padding-inline: 14px;
+  }
+}
+
+/* ============================================================
+   MOTION PACK 2 — richer entrances, stars, glow, micro interactions
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 1. page-load entrance for the hero, one piece after another */
+  .hero-text > * {
+    animation: hero-in 0.9s var(--ease-snap) both;
+  }
+  .hero-text > :nth-child(1) { animation-delay: 0.05s; }
+  .hero-text > :nth-child(2) { animation-delay: 0.15s; }
+  .hero-text > :nth-child(3) { animation-delay: 0.25s; }
+  .hero-text > :nth-child(4) { animation-delay: 0.35s; }
+  .hero-text > :nth-child(5) { animation-delay: 0.45s; }
+  .hero-text > :nth-child(6) { animation-delay: 0.55s; }
+  .hero-text > :nth-child(7) { animation-delay: 0.65s; }
+  .hero-text > :nth-child(8) { animation-delay: 0.75s; }
+  @keyframes hero-in {
+    from { opacity: 0; translate: 0 28px; filter: blur(10px); }
+    to   { opacity: 1; translate: 0 0;   filter: blur(0); }
+  }
+  .hero-visual {
+    animation: visual-in 1.2s var(--ease-snap) 0.3s both;
+  }
+  @keyframes visual-in {
+    from { opacity: 0; translate: 0 40px; scale: 0.9; filter: blur(12px); }
+    to   { opacity: 1; translate: 0 0;   scale: 1;   filter: blur(0); }
+  }
+
+  /* 2. scroll reveals fade in from a soft blur */
+  .reveal {
+    filter: blur(8px);
+    transition:
+      opacity 0.8s var(--ease-snap),
+      transform 0.8s var(--ease-snap),
+      filter 0.8s var(--ease-snap);
+  }
+  .reveal.visible {
+    filter: none;
+  }
+
+  /* 3. twinkling stars drifting behind everything */
+  html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20px 30px, rgba(255, 255, 255, 0.85), transparent),
+      radial-gradient(1px 1px at 90px 120px, rgba(255, 255, 255, 0.6), transparent),
+      radial-gradient(2px 2px at 160px 60px, rgba(122, 167, 255, 0.9), transparent),
+      radial-gradient(1.5px 1.5px at 230px 200px, rgba(94, 240, 208, 0.8), transparent);
+    background-size: 280px 260px, 340px 300px, 420px 380px, 500px 440px;
+    opacity: 0.55;
+    animation:
+      stars-twinkle 5s ease-in-out infinite alternate,
+      stars-drift 140s linear infinite;
+  }
+  html:has(body.light-theme)::after {
+    opacity: 0;
+    animation: none;
+  }
+  @keyframes stars-twinkle {
+    from { opacity: 0.25; }
+    to   { opacity: 0.7; }
+  }
+  @keyframes stars-drift {
+    to { background-position: 280px -260px, -340px -300px, 420px -380px, -500px -440px; }
+  }
+
+  /* 4. skills panels: flowing top line + drifting corner glow */
+  .skill-group::before {
+    background-size: 200% 100%;
+    animation: line-flow 5s linear infinite;
+  }
+  .skill-group::after {
+    animation: glow-orbit 12s ease-in-out infinite alternate;
+  }
+  @keyframes line-flow {
+    to { background-position: 200% 0; }
+  }
+  @keyframes glow-orbit {
+    from { translate: 0 0; scale: 1; }
+    to   { translate: -50px 40px; scale: 1.35; }
+  }
+
+  /* 5. hero visual: floating dashboard card + breathing portrait glow */
+  .hv-dash {
+    animation: dash-float 7s ease-in-out infinite;
+  }
+  @keyframes dash-float {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -8px; }
+  }
+  .hv-photo {
+    animation: photo-glow 4.5s ease-in-out infinite;
+  }
+  @keyframes photo-glow {
+    0%, 100% { box-shadow: 0 0 0 6px var(--surface-2), 0 0 50px -8px var(--amber); }
+    50%      { box-shadow: 0 0 0 6px var(--surface-2), 0 0 90px -4px var(--teal); }
+  }
+
+  /* 6. tagline words glow as they light up */
+  .tagline-text .tw.on {
+    text-shadow: 0 0 28px var(--amber-soft);
+  }
+
+  /* 7. micro interactions */
+  .btn i {
+    transition: translate 0.3s var(--ease-spring);
+  }
+  .btn:hover i.fa-arrow-right {
+    translate: 6px 0;
+  }
+  html[dir="rtl"] .btn:hover i.fa-arrow-right {
+    translate: -6px 0;
+  }
+  .social-links a {
+    transition:
+      translate 0.35s var(--ease-spring),
+      rotate 0.35s var(--ease-spring),
+      border-color 0.25s var(--ease),
+      box-shadow 0.3s var(--ease);
+  }
+  .social-links a:hover {
+    translate: 0 -5px;
+    rotate: -8deg;
+    box-shadow: 0 14px 28px -14px var(--amber);
+  }
+  .project-card:hover .project-image img {
+    filter: saturate(1.15) brightness(1.06);
+  }
+  .project-image img {
+    transition:
+      transform 0.8s var(--ease),
+      filter 0.6s var(--ease);
+  }
+
+  /* 8. phone menu: links slide in one after another */
+  @media (max-width: 960px) {
+    .nav-menu.active > * {
+      animation: menu-in 0.5s var(--ease-snap) both;
+    }
+    .nav-menu.active > :nth-child(1) { animation-delay: 0.03s; }
+    .nav-menu.active > :nth-child(2) { animation-delay: 0.07s; }
+    .nav-menu.active > :nth-child(3) { animation-delay: 0.11s; }
+    .nav-menu.active > :nth-child(4) { animation-delay: 0.15s; }
+    .nav-menu.active > :nth-child(5) { animation-delay: 0.19s; }
+    .nav-menu.active > :nth-child(6) { animation-delay: 0.23s; }
+    .nav-menu.active > :nth-child(7) { animation-delay: 0.27s; }
+    .nav-menu.active > :nth-child(8) { animation-delay: 0.31s; }
+    .nav-menu.active > :nth-child(9) { animation-delay: 0.35s; }
+    @keyframes menu-in {
+      from { opacity: 0; translate: -16px 0; }
+      to   { opacity: 1; translate: 0 0; }
+    }
+    html[dir="rtl"] .nav-menu.active > * {
+      animation-name: menu-in-rtl;
+    }
+    @keyframes menu-in-rtl {
+      from { opacity: 0; translate: 16px 0; }
+      to   { opacity: 1; translate: 0 0; }
+    }
+  }
+}
+
+/* ============================================================
+   SKILLS on phones — swipe row for BOTH layouts
+   .skills-grid  = the original 8 separate skill cards
+   .skill-groups = the grouped panels (needs the newer HTML)
+   The original cards scroll sideways in two rows.
+   ============================================================ */
+@media (max-width: 640px) {
+  .skills-grid {
+    display: grid !important;
+    grid-template-columns: none !important;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(150px, 42%);
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-inline: -24px;
+    padding: 12px 24px 24px;
+    scroll-padding-inline: 24px;
+  }
+  .skills-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .skills-grid .skill-card {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  /* cards off the screen edge must already be visible */
+  .skills-grid .skill-card.reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .skills-grid .skill-card:hover {
+    transform: none;
+  }
+}
+@media (max-width: 380px) {
+  .skills-grid {
+    margin-inline: -14px;
+    padding-inline: 14px;
+    scroll-padding-inline: 14px;
+  }
+}
+
+/* progress bar under the skills row (CSS only, follows the sideways scroll).
+   Works in browsers with scroll-driven animations (current Chrome and Edge);
+   elsewhere the bar is simply not shown. */
+@supports (timeline-scope: --skills-x) and (animation-timeline: scroll()) {
+  @media (max-width: 640px) {
+    #skills .container {
+      timeline-scope: --skills-x;
+    }
+    .skills-grid,
+    .skill-groups {
+      scroll-timeline: --skills-x x;
+    }
+    #skills .container::after {
+      content: "";
+      display: block;
+      height: 4px;
+      margin-top: 4px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-2);
+      background-image: linear-gradient(90deg, var(--amber), var(--teal));
+      background-repeat: no-repeat;
+      background-size: 25% 100%;
+      box-shadow: inset 0 0 0 1px var(--border);
+      animation: skills-bar linear both;
+      animation-timeline: --skills-x;
+    }
+    html[dir="rtl"] #skills .container::after {
+      background-position: right;
+    }
+    @keyframes skills-bar {
+      from { background-size: 25% 100%; }
+      to   { background-size: 100% 100%; }
+    }
+  }
+}
+
+/* the JS arrows + bar replace the CSS-only bar when they are present */
+#skills .container:has(.hscroll-mobile)::after {
+  display: none;
+}
+
+/* ============================================================
+   MOTION PACK 3 — glowing borders, 3D tilt, hero shapes, light sweeps
+   (CSS only, switches off for reduced motion)
+   ============================================================ */
+@property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 1. a light travels around the border of glass cards on hover */
+  .project-card,
+  .certificate-card,
+  .about-card,
+  .service-card,
+  .education-card,
+  .hv-dash {
+    position: relative;
+  }
+  .hv-dash {
+    position: absolute; /* it is placed inside the hero visual */
+  }
+  .project-card::before,
+  .certificate-card::before,
+  .about-card::before,
+  .service-card::before,
+  .education-card::before,
+  .hv-dash::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--ang),
+      transparent 0 55%,
+      var(--amber) 75%,
+      var(--teal) 90%,
+      transparent
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+    pointer-events: none;
+    animation: ring-spin 3.6s linear infinite;
+  }
+  .project-card:hover::before,
+  .certificate-card:hover::before,
+  .about-card:hover::before,
+  .service-card:hover::before,
+  .education-card:hover::before {
+    opacity: 1;
+  }
+  .hv-dash::before {
+    opacity: 0.9; /* the hero card always glows */
+  }
+  @keyframes ring-spin {
+    to { --ang: 360deg; }
+  }
+
+  /* 2. light sweep across project screenshots on hover */
+  .project-image {
+    position: relative;
+  }
+  .project-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+    translate: -120% 0;
+    transition: translate 0.9s var(--ease);
+    pointer-events: none;
+  }
+  .project-card:hover .project-image::after {
+    translate: 120% 0;
+  }
+
+  /* 3. 3D tilt on mouse devices */
+  @media (hover: hover) and (pointer: fine) {
+    .project-card:hover,
+    .certificate-card:hover {
+      transform: perspective(900px) rotateX(2deg) rotateY(-3deg) translateY(-8px);
+    }
+    html[dir="rtl"] .project-card:hover,
+    html[dir="rtl"] .certificate-card:hover {
+      transform: perspective(900px) rotateX(2deg) rotateY(3deg) translateY(-8px);
+    }
+  }
+
+  /* 4. hero: flowing gradient surname + drifting shapes */
+  .hero h1 > span:last-child {
+    background: linear-gradient(90deg, var(--amber), var(--teal), #b48cff, var(--amber));
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: text-flow 7s linear infinite;
+  }
+  .hero {
+    position: relative;
+    overflow: clip;
+  }
+  .hero::before,
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+  }
+  .hero::before {
+    width: 360px;
+    height: 360px;
+    top: 8%;
+    inset-inline-end: -140px;
+    border: 1px dashed var(--border-strong);
+    opacity: 0.55;
+    animation: shape-spin 45s linear infinite;
+  }
+  .hero::after {
+    width: 220px;
+    height: 220px;
+    bottom: 6%;
+    inset-inline-start: -80px;
+    background: radial-gradient(circle at 30% 30%, var(--teal-soft), transparent 70%);
+    filter: blur(6px);
+    animation: shape-float 11s ease-in-out infinite alternate;
+  }
+  @keyframes shape-spin {
+    to { rotate: 360deg; }
+  }
+  @keyframes shape-float {
+    from { translate: 0 0; scale: 1; }
+    to   { translate: 50px -40px; scale: 1.25; }
+  }
+
+  /* 5. a thin glowing line opens every section */
+  .section:not(.hero) {
+    position: relative;
+  }
+  .section:not(.hero)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(520px, 60%);
+    height: 1px;
+    translate: -50% 0;
+    background: linear-gradient(90deg, transparent, var(--amber), var(--teal), transparent);
+    background-size: 200% 100%;
+    opacity: 0.55;
+    animation: line-flow 6s linear infinite;
+    pointer-events: none;
+  }
+
+  /* 6. back-to-top: pulsing ring and a bouncing arrow */
+  .back-to-top {
+    animation: btt-ring 2.8s ease-out infinite;
+  }
+  .back-to-top i {
+    animation: arrow-bounce 1.8s ease-in-out infinite;
+  }
+  @keyframes btt-ring {
+    0%   { box-shadow: 0 0 0 0 var(--amber-soft); }
+    70%, 100% { box-shadow: 0 0 0 16px transparent; }
+  }
+  @keyframes arrow-bounce {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -3px; }
+  }
+
+  /* 7. swipe arrows hint that there is more to the side */
+  .hscroll-next:not(:disabled) {
+    animation: nudge-x 2.4s ease-in-out infinite;
+  }
+  html[dir="rtl"] .hscroll-next:not(:disabled) {
+    animation-name: nudge-x-rtl;
+  }
+  @keyframes nudge-x {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 5px 0; }
+  }
+  @keyframes nudge-x-rtl {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: -5px 0; }
+  }
+
+  /* 8. press feedback + footer icons */
+  .btn:active,
+  .hscroll-btn:active,
+  .back-to-top:active,
+  .social-links a:active {
+    scale: 0.94;
+  }
+  .footer-socials a {
+    transition:
+      translate 0.35s var(--ease-spring),
+      rotate 0.35s var(--ease-spring),
+      box-shadow 0.3s var(--ease);
+  }
+  .footer-socials a:hover {
+    translate: 0 -4px;
+    rotate: -8deg;
+    box-shadow: 0 12px 24px -12px var(--amber);
+  }
+
+  /* 9. header picks up a soft glow once you scroll (supported browsers) */
+  @supports (animation-timeline: scroll()) {
+    .header {
+      animation: header-glow linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 140px;
+    }
+    @keyframes header-glow {
+      to { box-shadow: 0 16px 44px -26px var(--amber); }
+    }
+  }
+}
