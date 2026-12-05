@@ -838,7 +838,6 @@ if (dashboardCard && !prefersReducedMotion && !isTouchDevice) {
   });
 }
 
-
 /* =========================
    HORIZONTAL SCROLLERS
 ========================= */
@@ -917,47 +916,47 @@ function initHScroll(selector, label, mobileOnly = false) {
 
   // mouse drag (touch already scrolls natively) — desktop scrollers only
   if (!mobileOnly) {
-  let startX = 0,
-    startScroll = 0,
-    down = false,
-    moved = false;
-  track.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse" || e.button !== 0) return;
-    down = true;
-    moved = false;
-    startX = e.clientX;
-    startScroll = track.scrollLeft;
-  });
-  window.addEventListener("pointermove", (e) => {
-    if (!down) return;
-    const dx = e.clientX - startX;
-    if (!moved && Math.abs(dx) > 5) {
-      moved = true;
-      track.classList.add("is-dragging");
-      track.style.scrollSnapType = "none";
-    }
-    if (moved) track.scrollLeft = startScroll - dx;
-  });
-  window.addEventListener("pointerup", () => {
-    if (!down) return;
-    down = false;
-    if (moved) {
-      track.classList.remove("is-dragging");
-      track.style.scrollSnapType = "";
-    }
-  });
-  // don't trigger "View details" etc. after a drag
-  track.addEventListener(
-    "click",
-    (e) => {
-      if (moved) {
-        e.stopPropagation();
-        e.preventDefault();
-        moved = false;
+    let startX = 0,
+      startScroll = 0,
+      down = false,
+      moved = false;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true;
+      moved = false;
+      startX = e.clientX;
+      startScroll = track.scrollLeft;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 5) {
+        moved = true;
+        track.classList.add("is-dragging");
+        track.style.scrollSnapType = "none";
       }
-    },
-    true,
-  );
+      if (moved) track.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener("pointerup", () => {
+      if (!down) return;
+      down = false;
+      if (moved) {
+        track.classList.remove("is-dragging");
+        track.style.scrollSnapType = "";
+      }
+    });
+    // don't trigger "View details" etc. after a drag
+    track.addEventListener(
+      "click",
+      (e) => {
+        if (moved) {
+          e.stopPropagation();
+          e.preventDefault();
+          moved = false;
+        }
+      },
+      true,
+    );
   }
 
   update();
@@ -996,8 +995,19 @@ initHScroll(".skill-groups", "Skills", true);
       id: "superstore",
       chip: T("Sales Analysis", "تحليل المبيعات"),
       kpis: [
-        { to: 2.3, dec: 2, pre: "$", suf: "M", label: T("Total Sales", "إجمالي المبيعات") },
-        { to: 286, pre: "$", suf: "K", label: T("Total Profit", "إجمالي الربح") },
+        {
+          to: 2.3,
+          dec: 2,
+          pre: "$",
+          suf: "M",
+          label: T("Total Sales", "إجمالي المبيعات"),
+        },
+        {
+          to: 286,
+          pre: "$",
+          suf: "K",
+          label: T("Total Profit", "إجمالي الربح"),
+        },
         { text: T("West", "الغرب"), label: T("Top Region", "أفضل منطقة") },
       ],
       cap: T("Sales by region", "المبيعات حسب المنطقة"),
@@ -1033,10 +1043,18 @@ initHScroll(".skill-groups", "Skills", true);
       chip: T("HR Analytics", "تحليلات الموارد البشرية"),
       kpis: [
         { to: 6500, label: T("Employees", "الموظفون") },
-        { to: 11.63, dec: 2, suf: "%", label: T("Attrition", "معدل ترك العمل") },
+        {
+          to: 11.63,
+          dec: 2,
+          suf: "%",
+          label: T("Attrition", "معدل ترك العمل"),
+        },
         { to: 96.06, dec: 2, suf: "%", label: T("Attendance", "نسبة الحضور") },
       ],
-      cap: T("Hiring trend 2015–2024 · Headcount by department", "اتجاه التوظيف 2015–2024 · عدد الموظفين حسب القسم"),
+      cap: T(
+        "Hiring trend 2015–2024 · Headcount by department",
+        "اتجاه التوظيف 2015–2024 · عدد الموظفين حسب القسم",
+      ),
       line: [577, 577, 544, 560, 512, 605, 616, 597, 557, 599],
       bars: [
         bar(1345, "1,345", "Engineering", "الهندسة"),
@@ -1054,7 +1072,10 @@ initHScroll(".skill-groups", "Skills", true);
         { to: 40, label: T("Orders", "الطلبات") },
         { to: 3, label: T("Branches", "الفروع") },
       ],
-      cap: T("Daily sales Oct 5–11 · Revenue by branch", "المبيعات اليومية 5–11 أكتوبر · الإيرادات حسب الفرع"),
+      cap: T(
+        "Daily sales Oct 5–11 · Revenue by branch",
+        "المبيعات اليومية 5–11 أكتوبر · الإيرادات حسب الفرع",
+      ),
       line: [1735, 1015, 1125, 970, 1280, 1190, 1000],
       bars: [
         bar(3695, "3,695", "Alexandria", "الإسكندرية"),
@@ -1065,9 +1086,14 @@ initHScroll(".skill-groups", "Skills", true);
   ];
 
   const $ = (id) => document.getElementById(id);
-  const body = $("hvBody"), dotsBox = $("hvDots");
+  const body = $("hvBody"),
+    dotsBox = $("hvDots");
   const lang = () => (window.currentLang === "ar" ? "ar" : "en");
-  let idx = 0, timer = null, swapTimer = null, paused = false, runId = 0;
+  let idx = 0,
+    timer = null,
+    swapTimer = null,
+    paused = false,
+    runId = 0;
 
   root.style.setProperty("--hv-int", INTERVAL + "ms");
 
@@ -1089,8 +1115,11 @@ initHScroll(".skill-groups", "Skills", true);
     (k.suf || "");
 
   function linePath(a) {
-    const w = 300, h = 80, pad = 8;
-    const min = Math.min(...a), max = Math.max(...a);
+    const w = 300,
+      h = 80,
+      pad = 8;
+    const min = Math.min(...a),
+      max = Math.max(...a);
     const pts = a.map((v, i) => [
       (w * i) / (a.length - 1),
       h - pad - ((v - min) / (max - min || 1)) * (h - 2 * pad),
@@ -1098,7 +1127,19 @@ initHScroll(".skill-groups", "Skills", true);
     let d = "M" + pts[0][0] + " " + pts[0][1];
     for (let i = 1; i < pts.length; i++) {
       const cx = (pts[i - 1][0] + pts[i][0]) / 2;
-      d += " C" + cx + " " + pts[i - 1][1] + " " + cx + " " + pts[i][1] + " " + pts[i][0] + " " + pts[i][1];
+      d +=
+        " C" +
+        cx +
+        " " +
+        pts[i - 1][1] +
+        " " +
+        cx +
+        " " +
+        pts[i][1] +
+        " " +
+        pts[i][0] +
+        " " +
+        pts[i][1];
     }
     return d;
   }
@@ -1160,15 +1201,23 @@ initHScroll(".skill-groups", "Skills", true);
         (b, n) =>
           '<div class="hv-bar"><div class="hv-col" style="--h:' +
           ((b.v / max) * 86).toFixed(1) +
-          "%;--n:" + n + '"><em>' + b.show + "</em><i></i></div><small>" +
-          b.label[lg] + "</small></div>",
+          "%;--n:" +
+          n +
+          '"><em>' +
+          b.show +
+          "</em><i></i></div><small>" +
+          b.label[lg] +
+          "</small></div>",
       )
       .join("");
 
     // dots (re-trigger the progress fill)
     dots.forEach((d) => {
       d.classList.remove("active");
-      d.setAttribute("aria-label", (projectData[slides[dots.indexOf(d)].id][lg] || {}).title || "");
+      d.setAttribute(
+        "aria-label",
+        (projectData[slides[dots.indexOf(d)].id][lg] || {}).title || "",
+      );
     });
     void dotsBox.offsetWidth;
     dots[i].classList.add("active");

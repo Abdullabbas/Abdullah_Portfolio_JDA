@@ -2228,3 +2228,402 @@ html[dir="rtl"] .experience-item:hover .experience-list li {
     }
   }
 }
+
+/* ============================================================
+   TRAINING CARDS — keep the date tag at the top corner on every card
+   A long organisation name (for example "Google Developer Groups on Campus (CIC)")
+   made the header row wrap, which dropped the date tag under the title.
+   Now the text column shrinks and wraps instead, and the date stays put.
+   ============================================================ */
+.experience-top {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.experience-top > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.experience-date {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   PHONE LITE MODE — keeps the look, drops the expensive effects
+   (delete this whole block to get the full effects back on phones)
+   Why: blur filters, glass blur, fixed backgrounds and dozens of
+   endless animations make phone GPUs repaint every frame.
+   ============================================================ */
+@media (max-width: 960px) {
+  /* 1. no live glass blur: it is the single most expensive effect */
+  * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .header,
+  .nav-menu,
+  .modal-content,
+  .profile-modal-content {
+    background: var(--bg) !important; /* solid, so text stays readable without blur */
+  }
+
+  /* 2. fixed backgrounds force a full repaint on every scroll step */
+  body,
+  body.light-theme {
+    background-attachment: scroll;
+  }
+
+  /* 3. big full-screen decorative layers off */
+  body::before,
+  body::after,
+  html::after,
+  .hero::before,
+  .hero::after,
+  .section:not(.hero)::before {
+    display: none !important;
+  }
+
+  /* 4. no blur-in on scroll reveals or on the hero entrance */
+  .reveal,
+  .reveal.visible {
+    filter: none !important;
+  }
+  .hero-text > *,
+  .hero-visual {
+    animation: none !important;
+  }
+
+  /* 5. stop the endless decorative loops (they repaint every frame) */
+  .section-label::before,
+  .section-heading h2 > span:last-child,
+  .hero h1 > span:last-child,
+  .btn-primary,
+  .skill-icon,
+  .skill-group-icon,
+  .about-card > i,
+  .service-card > i,
+  .skill-group::before,
+  .skill-group::after,
+  .experience-marker span,
+  .experience-type::before,
+  .contact-box,
+  .hv-dash,
+  .hv-dash::before,
+  .hv-photo,
+  .hv-chip,
+  .back-to-top,
+  .back-to-top i,
+  .hscroll-next {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   PROFILE POPUP — creative upgrade
+   avatar ring + live dot, rotating role, flowing name, count-up
+   stats, glowing border and drifting aurora, springy entrance
+   ============================================================ */
+@property --pm-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --pm-ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ---- layout and design (always on) ---- */
+.profile-modal-content {
+  max-width: 440px;
+  overflow: hidden;
+}
+/* glowing border that circles the card */
+.profile-modal-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--pm-ang), transparent 0 60%, var(--amber) 78%, var(--teal) 92%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* soft aurora drifting behind the content */
+.profile-modal-content::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(34% 34% at 25% 22%, var(--teal-soft), transparent 70%),
+    radial-gradient(38% 38% at 78% 80%, var(--amber-soft), transparent 70%);
+}
+
+/* avatar with a spinning ring, a glow and a "live" dot */
+.profile-avatar {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 22px;
+}
+.profile-avatar .profile-modal-image {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 3px solid var(--surface-2);
+}
+.profile-avatar::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--amber), var(--teal), #b48cff, var(--amber));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+}
+.profile-avatar::after {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--amber-soft), transparent 70%);
+}
+.profile-status {
+  position: absolute;
+  bottom: 4px;
+  inset-inline-end: 4px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #34d399;
+  border: 3px solid var(--bg);
+}
+
+/* role label: three roles take turns */
+.profile-modal-label {
+  display: grid;
+  justify-items: center;
+  height: 1.4em;
+  overflow: hidden;
+}
+.profile-modal-label > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+.profile-modal-label > span:first-child {
+  opacity: 1;
+}
+
+/* flowing gradient name */
+.profile-modal-info h2 {
+  background: linear-gradient(90deg, var(--text), var(--amber), var(--teal), var(--text));
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* availability chip */
+.profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  line-height: 1.4;
+  text-align: start;
+  border-radius: 18px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--teal-soft);
+  border: 1px solid var(--border);
+}
+.profile-chip-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 0 var(--teal-soft);
+}
+
+/* stats with CSS-only count-up */
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.profile-stat {
+  padding: 12px 8px;
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.profile-stat b {
+  --pm-n: var(--to);
+  counter-reset: pmn var(--pm-n);
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--amber);
+}
+.profile-stat b::after {
+  content: counter(pmn);
+}
+.profile-stat span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* contact rows: icon bubble, whole row clickable, arrow slides in */
+.contact-item {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-spring),
+    border-color 0.25s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+.contact-item i {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--amber-soft);
+}
+.contact-item a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.contact-item:has(a)::after {
+  content: "\f061";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  margin-inline-start: auto;
+  color: var(--amber);
+  opacity: 0;
+  translate: -8px 0;
+  transition:
+    opacity 0.3s var(--ease),
+    translate 0.35s var(--ease-spring);
+}
+html[dir="rtl"] .contact-item:has(a)::after {
+  content: "\f060";
+  translate: 8px 0;
+}
+.contact-item:has(a):hover {
+  transform: translateY(-3px);
+  border-color: var(--amber);
+  box-shadow: 0 14px 28px -18px var(--amber);
+}
+.contact-item:has(a):hover::after {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---- motion (only for visitors who do not prefer reduced motion) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  /* springy entrance of the card */
+  .profile-modal.active .profile-modal-content {
+    animation: pm-pop 0.7s var(--ease-spring) both;
+  }
+  @keyframes pm-pop {
+    from { opacity: 0; translate: 0 36px; scale: 0.9; }
+    to   { opacity: 1; translate: 0 0; scale: 1; }
+  }
+
+  /* each part slides up in turn */
+  .profile-modal.active .profile-avatar,
+  .profile-modal.active .profile-modal-info > * {
+    animation: pm-item 0.6s var(--ease-snap) both;
+  }
+  .profile-modal.active .profile-avatar { animation-delay: 0.12s; }
+  .profile-modal.active .profile-modal-info > :nth-child(1) { animation-delay: 0.2s; }
+  .profile-modal.active .profile-modal-info > :nth-child(2) { animation-delay: 0.27s; }
+  .profile-modal.active .profile-modal-info > :nth-child(3) { animation-delay: 0.34s; }
+  .profile-modal.active .profile-modal-info > :nth-child(4) { animation-delay: 0.41s; }
+  .profile-modal.active .profile-modal-info > :nth-child(5) { animation-delay: 0.48s; }
+  .profile-modal.active .profile-modal-info > :nth-child(6) { animation-delay: 0.55s; }
+  @keyframes pm-item {
+    from { opacity: 0; translate: 0 22px; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+
+  /* things that move while the popup is open */
+  .profile-modal.active .profile-modal-content::before {
+    animation: pm-border 4.5s linear infinite;
+  }
+  .profile-modal.active .profile-modal-content::after {
+    animation: pm-drift 14s ease-in-out infinite alternate;
+  }
+  .profile-modal.active .profile-avatar::before {
+    animation: pm-rotate 6s linear infinite;
+  }
+  .profile-modal.active .profile-avatar::after {
+    animation: pm-glow 3.2s ease-in-out infinite;
+  }
+  .profile-modal.active .profile-status {
+    animation: pm-ping 2s ease-out infinite;
+  }
+  .profile-modal.active .profile-chip-dot {
+    animation: pm-ping-teal 2.2s ease-out infinite;
+  }
+  .profile-modal.active .profile-modal-info h2 {
+    animation: pm-flow 6s linear infinite;
+  }
+  .profile-modal.active .profile-modal-label > span {
+    animation: pm-role 9s infinite both;
+  }
+  .profile-modal.active .profile-modal-label > span:nth-child(2) { animation-delay: 3s; }
+  .profile-modal.active .profile-modal-label > span:nth-child(3) { animation-delay: 6s; }
+  .profile-modal.active .profile-stat b {
+    animation: pm-count 1.5s var(--ease-snap) 0.55s both;
+  }
+  .profile-modal.active .profile-stat:nth-child(2) b { animation-delay: 0.7s; }
+  .profile-modal.active .profile-stat:nth-child(3) b { animation-delay: 0.85s; }
+
+  @keyframes pm-border { to { --pm-ang: 360deg; } }
+  @keyframes pm-rotate { to { rotate: 360deg; } }
+  @keyframes pm-drift {
+    from { translate: -4% -3%; scale: 1; }
+    to   { translate: 5% 4%; scale: 1.15; }
+  }
+  @keyframes pm-glow {
+    0%, 100% { opacity: 0.55; scale: 0.95; }
+    50%      { opacity: 1; scale: 1.1; }
+  }
+  @keyframes pm-ping {
+    0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+    80%, 100% { box-shadow: 0 0 0 12px rgba(52, 211, 153, 0); }
+  }
+  @keyframes pm-ping-teal {
+    0%   { box-shadow: 0 0 0 0 var(--teal-soft); }
+    80%, 100% { box-shadow: 0 0 0 10px transparent; }
+  }
+  @keyframes pm-flow { to { background-position: 250% center; } }
+  @keyframes pm-role {
+    0%        { opacity: 0; translate: 0 100%; }
+    4%, 30%   { opacity: 1; translate: 0 0; }
+    34%, 100% { opacity: 0; translate: 0 -100%; }
+  }
+  @keyframes pm-count {
+    from { --pm-n: 0; }
+    to   { --pm-n: var(--to); }
+  }
+}
