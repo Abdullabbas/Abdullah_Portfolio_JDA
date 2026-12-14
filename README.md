@@ -69,7 +69,7 @@ Abdullah_Portfolio_JDA/
 
 For data analytics projects, internships, freelance opportunities, or professional collaboration:
 
-- **Email:** [abbasbodi322@gmail.com](mailto:abbasbodi322@gmail.com)
+- **Email:** [abbasbodi322@gmail.com](mailto:abdullaaabbass@gmail.com)
 - **LinkedIn:** [linkedin.com/in/abdullaaabbas](https://www.linkedin.com/in/abdullaaabbas)
 - **GitHub:** [github.com/Abdullabbas](https://github.com/Abdullabbas)
 
