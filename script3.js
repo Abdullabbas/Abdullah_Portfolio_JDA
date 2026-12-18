@@ -201,66 +201,6 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 ========================= */
 
 const projectData = {
-  superstore: {
-    image: "src/PJ1.png",
-    tags: ["Excel", "Power Query"],
-    github: "https://github.com/Abdullabbas",
-    live: "#",
-    showGithub: false,
-    showLive: false,
-
-    en: {
-      title: "Superstore Sales Dashboard",
-
-      description:
-        "An interactive retail dashboard designed to help management understand sales, profitability, customer segments, categories, and regional performance.",
-
-      goal: "Transform raw Superstore sales data into a clear business dashboard that makes important sales and profitability trends easy to understand.",
-
-      process: [
-        "Cleaned and transformed the raw dataset using Power Query.",
-        "Handled missing values, duplicates, and data types.",
-        "Created calculated columns and KPIs.",
-        "Analyzed sales and profitability by region, category, and customer segment.",
-        "Built interactive Pivot Tables, charts, and slicers.",
-        "Designed a one-page interactive dashboard.",
-      ],
-
-      insights: [
-        "Identified the strongest-performing regions.",
-        "Compared profitability across product categories.",
-        "Analyzed customer segment performance.",
-        "Examined monthly sales trends.",
-        "Created KPIs to monitor overall business performance.",
-      ],
-    },
-
-    ar: {
-      title: "لوحة تحكم مبيعات Superstore",
-
-      description:
-        "لوحة تحكم تفاعلية لقطاع التجزئة صُممت لمساعدة الإدارة على فهم المبيعات والربحية وشرائح العملاء والفئات والأداء الإقليمي.",
-
-      goal: "تحويل بيانات مبيعات Superstore الخام إلى لوحة تحكم واضحة للأعمال تُسهّل فهم اتجاهات المبيعات والربحية المهمة.",
-
-      process: [
-        "تنظيف وتحويل البيانات الخام باستخدام Power Query.",
-        "معالجة القيم المفقودة والتكرارات وأنواع البيانات.",
-        "إنشاء أعمدة محسوبة ومؤشرات أداء رئيسية.",
-        "تحليل المبيعات والربحية حسب المنطقة والفئة وشريحة العملاء.",
-        "بناء جداول محورية وأشكال بيانية ومرشحات تفاعلية.",
-        "تصميم لوحة تحكم تفاعلية من صفحة واحدة.",
-      ],
-
-      insights: [
-        "تحديد المناطق الأعلى أداءً.",
-        "مقارنة الربحية بين فئات المنتجات.",
-        "تحليل أداء شرائح العملاء.",
-        "دراسة اتجاهات المبيعات الشهرية.",
-        "إنشاء مؤشرات أداء لمتابعة أداء الأعمال بشكل عام.",
-      ],
-    },
-  },
 
   "marketing-campaigns": {
     image: "src/pj2 p1.png",
@@ -447,6 +387,119 @@ const projectData = {
         "اللاتيه (1,760) والتشيز كيك (1,750) أعلى الأصناف إيرادًا بفارق بسيط.",
         "المشروبات الأعلى إيرادًا (4,040 جنيه)، تليها الحلويات (3,190) ثم المخبوزات (1,085).",
         "بلغت المبيعات ذروتها يوم 5 أكتوبر (1,735) ثم استقرت بين 970 و1,280 تقريبًا يوميًا.",
+      ],
+    },
+  },
+  "cafe-excel": {
+    image: "src/p6.png",
+    tags: ["Excel", "Sales & Customer Analysis"],
+    github: "https://github.com/Abdullabbas/Abdullah_Projects/tree/main/Cafe%20Sales%20%26%20Customer%20Performance%20-%20Excel%20Dashboard",
+    showGithub: true,
+
+    en: {
+      title: "Cafe Sales & Customer Performance Dashboard",
+
+      description:
+        "An interactive Excel dashboard analyzing cafe sales performance and customer behavior, built as a team project in the GDG on Campus CIC Data Analysis Track.",
+
+      goal: "Show how the cafe's products, categories, branches, and customers perform, and which of them drive revenue, to support data-driven decisions.",
+
+      process: [
+        "Organized the cafe sales and customer data in Excel.",
+        "Built pivot tables and charts for revenue, orders, categories, branches, and customers.",
+        "Added slicers for age group, branch, city, month, customer type, and category.",
+        "Designed a one-page dashboard with KPI cards on top, developed together with the team.",
+      ],
+
+      insights: [
+        "The cafe made $28,370 from 192 orders, with an average order value of $147.76 across 18 customers.",
+        "Drinks bring in the most revenue (46%), followed by Bakery (29%). Cappuccino ($3,850) and Latte ($3,520) are the top products by revenue.",
+        "Croissant is the most ordered product (29 orders), followed by Latte (27) and Cappuccino (24).",
+        "Alexandria is the top branch ($10,405), then Cairo ($9,220) and Giza ($8,745). Cairo is the only branch where Bakery ($3,810) sells more than Drinks ($3,715).",
+        "Orders grew from 38 in August to 72 in November, nearly double the other months.",
+        "Customers are loyal: the top customer placed 16 orders, and the top five each placed 11 to 16.",
+      ],
+    },
+
+    ar: {
+      title: "لوحة أداء مبيعات وعملاء الكافيه",
+
+      description:
+        "لوحة Excel تفاعلية لتحليل أداء مبيعات الكافيه وسلوك العملاء، تم إعدادها كمشروع جماعي ضمن مسار تحليل البيانات في GDG on Campus CIC.",
+
+      goal: "توضيح أداء منتجات الكافيه وفئاته وفروعه وعملائه، وأيها يحقق أكبر إيراد، لدعم القرارات المبنية على البيانات.",
+
+      process: [
+        "تنظيم بيانات مبيعات الكافيه والعملاء في Excel.",
+        "بناء جداول محورية ورسوم بيانية للإيرادات والطلبات والفئات والفروع والعملاء.",
+        "إضافة فلاتر للفئة العمرية والفرع والمدينة والشهر ونوع العميل والفئة.",
+        "تصميم لوحة من صفحة واحدة بمؤشرات رئيسية في الأعلى، بالتعاون مع الفريق.",
+      ],
+
+      insights: [
+        "حقق الكافيه إيرادًا قدره 28,370 دولارًا من 192 طلبًا، بمتوسط قيمة طلب 147.76 دولارًا و18 عميلًا.",
+        "المشروبات الأعلى إيرادًا (46%) يليها المخبوزات (29%). والكابتشينو (3,850 دولارًا) واللاتيه (3,520 دولارًا) أعلى المنتجات إيرادًا.",
+        "الكرواسون أكثر المنتجات طلبًا (29 طلبًا) يليه اللاتيه (27) والكابتشينو (24).",
+        "الإسكندرية أعلى الفروع (10,405 دولارات) ثم القاهرة (9,220) والجيزة (8,745). والقاهرة هي الفرع الوحيد الذي تتفوق فيه المخبوزات (3,810 دولارات) على المشروبات (3,715).",
+        "ارتفع عدد الطلبات من 38 في أغسطس إلى 72 في نوفمبر، أي تقريبًا ضعف باقي الشهور.",
+        "العملاء أوفياء: أفضل عميل قدّم 16 طلبًا، وأفضل خمسة عملاء قدّم كل منهم من 11 إلى 16 طلبًا.",
+      ],
+    },
+  },
+  "hr-depi": {
+    image: "src/p5 1.png",
+    images: ["src/p5 1.png", "src/p5 2.png", "src/p5 3.png"],
+    tags: ["Power BI", "HR Analytics"],
+    github: "https://github.com/Abdullabbas/Abdullah_Projects/tree/main/DEPI%20Graduation%20Project%20-%20HR%20Dashboard",
+    showGithub: true,
+
+    en: {
+      title: "HR Analytics Dashboard",
+
+      description:
+        "A graduation project for the Digital Egypt Pioneers Initiative (DEPI): an interactive Power BI dashboard on 10,500 employees, covering workforce size and pay, diversity, and attrition.",
+
+      goal: "Give HR leaders a clear view of who works in the company, how people are paid, and where and how much attrition happens, to support data-driven decisions.",
+
+      process: [
+        "Prepared and cleaned the HR data with Power Query.",
+        "Built a data model that connects the employee, department, and date data.",
+        "Wrote DAX measures for headcount, salary, tenure, performance score, attrition rate, and retention rate.",
+        "Designed interactive pages for workforce, demographics, and attrition, with filters for month, year, city, job title, and department.",
+      ],
+
+      insights: [
+        "The company has 10,500 employees, of whom 8,941 are active. The average salary is 18,270 EGP, the average tenure is 5.0 years, and the average performance score is 3.33.",
+        "Departments are evenly sized: Sales (1,539) and Marketing (1,534) are the largest, and Customer Success (1,452) is the smallest.",
+        "Hiring peaked at 1,100 in 2017 and was lowest in 2019 (1,007).",
+        "The workforce is balanced: 49.8% female, a gender pay gap of only 0.1%, and an average age of 42.4.",
+        "The attrition rate is 9.981% (1,048 leavers), so retention is 90.019%. Attrition was lowest in 2021 (8.5%) and rose to 11.1% in 2022.",
+        "Marketing has the most leavers (170), followed by Sales (161) and Customer Success (157). High performers leave slightly more often than average (10.5%).",
+      ],
+    },
+
+    ar: {
+      title: "لوحة تحليلات الموارد البشرية",
+
+      description:
+        "مشروع تخرج لمبادرة رواد مصر الرقمية (DEPI): لوحة Power BI تفاعلية لتحليل 10,500 موظف، تغطي حجم القوى العاملة والرواتب والتنوع ومعدل ترك العمل.",
+
+      goal: "منح قادة الموارد البشرية رؤية واضحة عمّن يعمل في الشركة، وكيف تُدفع الرواتب، وأين وكم يحدث ترك العمل، لدعم القرارات المبنية على البيانات.",
+
+      process: [
+        "تجهيز وتنظيف بيانات الموارد البشرية باستخدام Power Query.",
+        "بناء نموذج بيانات يربط بيانات الموظفين والأقسام والتواريخ.",
+        "كتابة مقاييس DAX لعدد الموظفين والرواتب ومدة الخدمة ودرجة الأداء ومعدل ترك العمل ومعدل الاحتفاظ.",
+        "تصميم صفحات تفاعلية للقوى العاملة والتركيبة السكانية وترك العمل، مع فلاتر للشهر والسنة والمدينة والمسمى الوظيفي والقسم.",
+      ],
+
+      insights: [
+        "تضم الشركة 10,500 موظف، منهم 8,941 على رأس العمل. متوسط الراتب 18,270 جنيهًا، ومتوسط مدة الخدمة 5.0 سنوات، ومتوسط درجة الأداء 3.33.",
+        "الأقسام متقاربة الحجم: المبيعات (1,539) والتسويق (1,534) الأكبر، ونجاح العملاء (1,452) الأصغر.",
+        "بلغ التوظيف ذروته عند 1,100 في 2017، وكان الأقل في 2019 (1,007).",
+        "القوى العاملة متوازنة: 49.8% إناث، وفجوة أجور بين الجنسين 0.1% فقط، ومتوسط العمر 42.4.",
+        "معدل ترك العمل 9.981% (1,048 موظف غادروا)، أي أن معدل الاحتفاظ 90.019%. كان الأقل في 2021 (8.5%) ثم ارتفع إلى 11.1% في 2022.",
+        "التسويق الأعلى في عدد المغادرين (170) يليه المبيعات (161) ونجاح العملاء (157). ويغادر أصحاب الأداء العالي بنسبة أعلى قليلًا من المتوسط (10.5%).",
       ],
     },
   },
@@ -992,34 +1045,6 @@ initHScroll(".skill-groups", "Skills", true);
   // same order as the project cards in index3.html
   const slides = [
     {
-      id: "superstore",
-      chip: T("Sales Analysis", "تحليل المبيعات"),
-      kpis: [
-        {
-          to: 2.3,
-          dec: 2,
-          pre: "$",
-          suf: "M",
-          label: T("Total Sales", "إجمالي المبيعات"),
-        },
-        {
-          to: 286,
-          pre: "$",
-          suf: "K",
-          label: T("Total Profit", "إجمالي الربح"),
-        },
-        { text: T("West", "الغرب"), label: T("Top Region", "أفضل منطقة") },
-      ],
-      cap: T("Sales by region", "المبيعات حسب المنطقة"),
-      line: null,
-      bars: [
-        bar(501.2, "$501K", "Central", "الوسط"),
-        bar(678.8, "$679K", "East", "الشرق"),
-        bar(391.7, "$392K", "South", "الجنوب"),
-        bar(725.5, "$725K", "West", "الغرب"),
-      ],
-    },
-    {
       id: "marketing-campaigns",
       chip: T("Marketing Analytics", "تحليل التسويق"),
       kpis: [
@@ -1081,6 +1106,46 @@ initHScroll(".skill-groups", "Skills", true);
         bar(3695, "3,695", "Alexandria", "الإسكندرية"),
         bar(2660, "2,660", "Giza", "الجيزة"),
         bar(1960, "1,960", "Cairo", "القاهرة"),
+      ],
+    },
+    {
+      id: "cafe-excel",
+      chip: T("Sales & Customers", "المبيعات والعملاء"),
+      kpis: [
+        { to: 192, label: T("Orders", "الطلبات") },
+        { to: 28.37, dec: 2, pre: "$", suf: "K", label: T("Revenue", "الإيرادات") },
+        { to: 147.76, dec: 2, pre: "$", label: T("Avg order", "متوسط الطلب") },
+      ],
+      cap: T(
+        "Orders Aug–Nov · Revenue by branch",
+        "الطلبات أغسطس–نوفمبر · الإيرادات حسب الفرع",
+      ),
+      line: [38, 42, 40, 72],
+      bars: [
+        bar(10405, "$10.4K", "Alexandria", "الإسكندرية"),
+        bar(9220, "$9.2K", "Cairo", "القاهرة"),
+        bar(8745, "$8.7K", "Giza", "الجيزة"),
+      ],
+    },
+    {
+      id: "hr-depi",
+      chip: T("HR Analytics", "تحليلات الموارد البشرية"),
+      kpis: [
+        { to: 10500, label: T("Employees", "الموظفون") },
+        { to: 9.98, dec: 2, suf: "%", label: T("Attrition", "ترك العمل") },
+        { to: 90.02, dec: 2, suf: "%", label: T("Retention", "الاحتفاظ") },
+      ],
+      cap: T(
+        "Hires 2013–2022 · Headcount by department",
+        "التوظيف 2013–2022 · عدد الموظفين حسب القسم",
+      ),
+      line: [1014, 1057, 1074, 1047, 1100, 1079, 1007, 1011, 1088, 1023],
+      bars: [
+        bar(1539, "1,539", "Sales", "المبيعات"),
+        bar(1534, "1,534", "Mktg", "التسويق"),
+        bar(1519, "1,519", "Finance", "المالية"),
+        bar(1517, "1,517", "Ops", "العمليات"),
+        bar(1481, "1,481", "IT", "التقنية"),
       ],
     },
   ];
@@ -1214,9 +1279,10 @@ initHScroll(".skill-groups", "Skills", true);
     // dots (re-trigger the progress fill)
     dots.forEach((d) => {
       d.classList.remove("active");
+      const project = projectData[slides[dots.indexOf(d)].id] || {};
       d.setAttribute(
         "aria-label",
-        (projectData[slides[dots.indexOf(d)].id][lg] || {}).title || "",
+        ((project[lg] || project.en || {}).title) || "Project",
       );
     });
     void dotsBox.offsetWidth;
