@@ -1191,9 +1191,6 @@ initHScroll(".skill-groups", "Skills", true);
         bar(1481, "1,481", "IT", "التقنية"),
       ],
     },
-  ];
-
-
     {
       id: "healthcare-appointments",
       chip: T("Healthcare Analytics", "تحليلات الرعاية الصحية"),
@@ -1212,6 +1209,7 @@ initHScroll(".skill-groups", "Skills", true);
         bar(81825, "81,825", "Cairo Downtown Medical Center", "مركز وسط القاهرة الطبي"),
       ],
     },
+  ];
 
   const $ = (id) => document.getElementById(id);
   const body = $("hvBody"),
