@@ -503,6 +503,49 @@ const projectData = {
       ],
     },
   },
+
+  "healthcare-appointments": {
+    image: "src/p7.svg",
+    tags: ["Excel", "Healthcare Analytics"],
+    github: "https://github.com/Abdullabbas/Abdullah_Projects/tree/main/Healthcare%20Appointments%20Dashboard%20-%20Excel",
+    showGithub: true,
+    en: {
+      title: "Healthcare Appointments Dashboard",
+      description: "An interactive Excel dashboard analyzing 720 healthcare appointments from January to August 2026, covering appointment outcomes, clinic and specialty performance, doctor revenue, patient demographics, and booking patterns.",
+      goal: "Provide a clear view of appointment activity, service outcomes, and revenue performance to help healthcare teams identify operational patterns and areas that may need attention.",
+      process: [
+        "Organized appointment records with supporting dimensions for clinics, doctors, patients, dates, and appointment status.",
+        "Calculated key performance indicators using Excel formulas including COUNTIFS, SUMIFS, and IFERROR.",
+        "Analyzed monthly appointment and revenue trends, appointment status, clinic and specialty performance, and doctor revenue.",
+        "Compared visit types, insurance providers, patient demographics, weekday activity, and booking lead-time outcomes.",
+        "Designed an Excel dashboard with KPI cards and 11 visualizations.",
+      ],
+      insights: [
+        "The dashboard covers 720 appointments from January to August 2026, including 592 completed appointments.",
+        "The completion rate is 82.22%, while cancellations account for 9.44% and no-shows account for 8.33%.",
+        "Total billed revenue is EGP 503,725, with average revenue of EGP 850.89 per completed appointment.",
+        "The dataset contains 178 unique patients; average appointment duration is 27.92 minutes and average booking lead time is 9.97 days.",
+      ],
+    },
+    ar: {
+      title: "لوحة تحليل مواعيد الرعاية الصحية",
+      description: "لوحة Excel تفاعلية لتحليل 720 موعدًا طبيًا خلال الفترة من يناير إلى أغسطس 2026، وتغطي نتائج المواعيد وأداء العيادات والتخصصات وإيرادات الأطباء وخصائص المرضى وأنماط الحجز.",
+      goal: "تقديم رؤية واضحة لحركة المواعيد ونتائج الخدمات والأداء المالي، لمساعدة فرق الرعاية الصحية على اكتشاف الأنماط التشغيلية والجوانب التي قد تحتاج إلى تحسين.",
+      process: [
+        "تنظيم سجلات المواعيد وربطها بجداول أبعاد للعيادات والأطباء والمرضى والتاريخ وحالة الموعد.",
+        "حساب مؤشرات الأداء الرئيسية باستخدام دوال Excel مثل COUNTIFS وSUMIFS وIFERROR.",
+        "تحليل اتجاهات المواعيد والإيرادات الشهرية، وحالات المواعيد، وأداء العيادات والتخصصات وإيرادات الأطباء.",
+        "مقارنة أنواع الزيارات ومقدمي التأمين وخصائص المرضى ونشاط أيام الأسبوع ونتائج فترات الحجز المسبق.",
+        "تصميم لوحة Excel تضم بطاقات مؤشرات أداء و11 تصورًا بيانيًا.",
+      ],
+      insights: [
+        "تغطي اللوحة 720 موعدًا خلال الفترة من يناير إلى أغسطس 2026، منها 592 موعدًا مكتملًا.",
+        "بلغ معدل إكمال المواعيد 82.22%، بينما بلغت نسبة الإلغاء 9.44% وعدم الحضور 8.33%.",
+        "بلغ إجمالي الإيرادات المسجلة 503,725 جنيهًا، بمتوسط 850.89 جنيهًا لكل موعد مكتمل.",
+        "تضم البيانات 178 مريضًا فريدًا؛ ومتوسط مدة الموعد 27.92 دقيقة، ومتوسط الفترة بين الحجز والموعد 9.97 أيام.",
+      ],
+    },
+  },
 };
 
 function getCurrentLang() {
@@ -1149,6 +1192,26 @@ initHScroll(".skill-groups", "Skills", true);
       ],
     },
   ];
+
+
+    {
+      id: "healthcare-appointments",
+      chip: T("Healthcare Analytics", "تحليلات الرعاية الصحية"),
+      kpis: [
+        { to: 720, label: T("Appointments", "المواعيد") },
+        { to: 82.22, dec: 2, suf: "%", label: T("Completion rate", "معدل الإكمال") },
+        { to: 503725, label: T("Revenue (EGP)", "الإيرادات (ج.م)") },
+      ],
+      cap: T("Monthly appointments · Revenue by clinic", "المواعيد الشهرية · الإيرادات حسب العيادة"),
+      line: [89, 95, 93, 96, 95, 71, 108, 73],
+      bars: [
+        bar(96850, "96,850", "Mansoura Medical Hub", "مركز المنصورة الطبي"),
+        bar(86400, "86,400", "Tanta Care Clinic", "عيادة طنطا"),
+        bar(83000, "83,000", "Nasr City Family Clinic", "عيادة مدينة نصر"),
+        bar(82875, "82,875", "Alexandria Health Center", "مركز الإسكندرية الصحي"),
+        bar(81825, "81,825", "Cairo Downtown Medical Center", "مركز وسط القاهرة الطبي"),
+      ],
+    },
 
   const $ = (id) => document.getElementById(id);
   const body = $("hvBody"),
